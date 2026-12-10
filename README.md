@@ -104,6 +104,8 @@ python analyse_other_fields_v4.py --input eval.xlsx --output other_fields_analys
 
 Patient data is not included in this repository due to privacy constraints. The train/val/test split (2,377 / 316 / 357 samples) was obtained by matching record IDs with a collaborator’s parallel project rather than using an independent splitting script. `archive/FT/split_data_v3_NotUsed.py` contains an alternative splitting approach that does not reproduce the exact split used.
 
+FinBERT's 43 current diagnosis classification labels are derived from the annotated gold values in the training set (*n* = 2,377), rather than from the JSON mapping files, which were developed iteratively as **helper dictionaries** for post-hoc normalisation and automated evaluation analysis. They do not define or restrict the model's training label space, and their metadata lists (`canonical_categories_cur_dg`) include reference categories that do not appear in the training split. See [`Code/FT/cur_dg_categories.md`](Code/FT/cur_dg_categories.md) for the full list and training counts.
+
 ## Requirements
 
 - Python 3.8+
