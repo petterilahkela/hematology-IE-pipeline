@@ -92,6 +92,8 @@ python evaluate_bert.py --input bert_predictions.xlsx --output bert_analysis/
 ```
 
 ### 4. Evaluation (Eval/)
+**Evaluation & Label Mapping Note:**
+Diagnostic categories in clinical text can overlap depending on available referral and pathology context. During manual evaluation, a **lenient review** approach was used: predictions do not require an exact string match as long as they are clinically accurate and useful in context. Further label standardization remains an area for future refinement.
 ```bash
 python prepare_for_evaluation_v3.py --test test_v3.xlsx --llama results_llama.xlsx ...
 python analyse_cur_dg_v5.py --input eval.xlsx --mapping label_mapping_extended_eval.json --output cur_dg_analysis/
