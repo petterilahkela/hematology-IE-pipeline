@@ -169,7 +169,7 @@ def init_rag(training_file):
     vectors_report = tfidf_report.fit_transform(reports)
 
     # Referral index
-    referrals = df['referral'].astype(str).tolist()
+    referrals = ["" if pd.isna(x) else str(x) for x in df['referral']]
     tfidf_referral = TfidfVectorizer(analyzer='char_wb', ngram_range=(3, 5))
     vectors_referral = tfidf_referral.fit_transform(referrals)
 
@@ -179,6 +179,9 @@ def init_rag(training_file):
 
 def retrieve_similar(current_text, tfidf, vectors, training_data,
                      text_field, k=2, min_similarity=0.3, max_yhteenveto_chars=1000):
+    current_text = "" if current_text is None or (isinstance(current_text, float) and pd.isna(current_text)) else str(current_text)
+    if not current_text.strip():
+        return []
     query_vec = tfidf.transform([current_text])
     sims = cosine_similarity(query_vec, vectors)[0]
     top_indices = sims.argsort()[::-1]
